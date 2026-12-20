@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Victoria! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #1a0b2e;
+      --bg-2: #2e1065;
+      --bg-3: #4c1d95;
+      --accent: #a855f7;
+      --accent-bright: #c084fc;
+      --lavender: #e9d5ff;
+      --gold: #fbbf24;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(233, 213, 255, 0.22);
+      --text-light: #faf5ff;
+      --text-muted: #d8b4fe;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-light);
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3), #1e1b4b);
+      background-size: 300% 300%;
+      animation: bgShift 16s ease infinite;
+      overflow-x: hidden;
+      padding: 28px 16px 70px;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Ambient floating sparkles */
+    .sparkle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--lavender);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(105vh) scale(0.6);
+        opacity: 0;
+      }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.5; }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 24px 10px 6px;
+      animation: fadeUp 0.9s ease forwards;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      color: var(--lavender);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7.5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      text-shadow: 0 4px 24px rgba(168, 85, 247, 0.45);
+    }
+
+    h1 span {
+      color: var(--accent-bright);
+      font-style: italic;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Glass Cards */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 26px;
+      padding: 24px;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 48px rgba(10, 4, 24, 0.45);
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--text-light);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    /* Photo */
+    .photo-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(233, 213, 255, 0.3);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      max-height: 540px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .caption {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Video */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f071c;
+      border: 1px solid rgba(233, 213, 255, 0.25);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-note {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #7e22ce, #a855f7, #c084fc);
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(192, 132, 252, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--lavender);
+      border: 1.5px solid rgba(216, 180, 254, 0.45);
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Note Card */
+    .note-box {
+      text-align: center;
+    }
+
+    .letter-content {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.7s ease, opacity 0.6s ease, margin-top 0.5s ease;
+      text-align: left;
+      line-height: 1.8;
+      color: var(--text-light);
+      font-size: 0.96rem;
+    }
+
+    .letter-content.open {
+      max-height: 900px;
+      opacity: 1;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed rgba(216, 180, 254, 0.3);
+    }
+
+    .letter-content p {
+      margin-bottom: 12px;
+    }
+
+    .signature {
+      margin-top: 16px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--accent-bright);
+    }
+
+    /* Ask Her Out Card */
+    .ask-card {
+      text-align: center;
+      background: linear-gradient(145deg, rgba(126, 34, 206, 0.32), rgba(76, 29, 149, 0.48));
+      border: 1px solid rgba(216, 180, 254, 0.42);
+    }
+
+    .ask-question {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      line-height: 1.3;
+      margin: 12px 0 8px;
+      color: #fff;
+    }
+
+    .ask-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-height: 56px;
+      position: relative;
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(168, 85, 247, 0.22);
+      border: 1px solid rgba(233, 213, 255, 0.35);
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .answer-box.show {
+      display: block;
+    }
+
+    .answer-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .answer-box p {
+      font-size: 0.94rem;
+      color: var(--text-light);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">💜 It's Your Special Day 💜</div>
+      <h1>Happy Birthday, <span>Victoria!</span></h1>
+      <p class="subtitle">Celebrating you today—wishing you peace, big wins, endless smiles, and a year as bright as your energy.</p>
+    </header>
+
+    <!-- Photo -->
+    <section class="card">
+      <div class="photo-frame">
+        <img
+          src="https://i.postimg.cc/hPW28DRV/IMG-20261129-WA0001.jpg"
+          alt="Victoria"
+          loading="lazy"
+        />
+      </div>
+      <p class="caption">Honestly, you look effortlessly stunning. Happy Birthday! ✨</p>
+    </section>
+
+    <!-- Video -->
+    <section class="card">
+      <h2 class="section-title">A Little Clip for You 🎥</h2>
+      <div class="video-wrapper">
+        <iframe
+          src="https://drive.google.com/file/d/1j1hRg1VwTHUE-HahA_uViwbRMexvFhN-/preview"
+          allow="autoplay; fullscreen"
+          allowfullscreen
+          title="Birthday Video for Victoria"
+        ></iframe>
+      </div>
+      <p class="video-note">Tap play to watch</p>
+    </section>
+
+    <!-- Birthday Note -->
+    <section class="card note-box">
+      <h2 class="section-title">A Quick Note for You 💌</h2>
+      <button class="btn-primary" id="toggle-note-btn">Open Birthday Note</button>
+
+      <div class="letter-content" id="letter-content">
+        <p>Happy Birthday, Victoria!</p>
+        <p>
+          I just wanted to put together something thoughtful to celebrate you today. Every
+          time we talk or hang out, you genuinely make things brighter.
+        </p>
+        <p>
+          I hope this new chapter brings you everything you've been working and praying
+          for—good health, peace of mind, and plenty of reasons to smile. Keep being you.
+        </p>
+        <p class="signature">— Scroll down for one last thing ✨</p>
+      </div>
+    </section>
+
+    <!-- Ask Her Out -->
+    <section class="card ask-card" id="ask-section">
+      <div class="badge" style="margin-bottom: 10px;">One Last Question</div>
+      <h2 class="ask-question">So... will you go out with me? 💜</h2>
+      <p class="ask-sub">Just you, me, and a proper birthday celebration soon.</p>
+
+      <div class="button-group" id="btn-group">
+        <button class="btn-primary" id="yes-btn">Yes, I'd love to! 💜</button>
+        <button class="btn-outline" id="no-btn">Maybe later</button>
+      </div>
+
+      <div class="answer-box" id="answer-box">
+        <h3>Best birthday gift ever! 🎉💜</h3>
+        <p>Screenshot this and send it to me—let's pick a day and make it happen!</p>
+      </div>
+    </section>
+
+    <footer>
+      Made especially for Victoria • Enjoy every moment of your day 💜
+    </footer>
+  </main>
+
+  <script>
+    // Floating ambient sparkles
+    for (let i = 0; i < 22; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + 'vw';
+      const size = 2 + Math.random() * 4;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.animationDuration = 8 + Math.random() * 10 + 's';
+      s.style.animationDelay = Math.random() * 8 + 's';
+      document.body.appendChild(s);
+    }
+
+    // Birthday Note toggle
+    const toggleBtn = document.getElementById('toggle-note-btn');
+    const letter = document.getElementById('letter-content');
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = letter.classList.toggle('open');
+      toggleBtn.textContent = isOpen ? 'Close Birthday Note' : 'Open Birthday Note';
+      if (isOpen) launchConfetti(80);
+    });
+
+    // Ask Her Out interactions
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const btnGroup = document.getElementById('btn-group');
+    const answerBox = document.getElementById('answer-box');
+
+    const playfulTexts = ['Are you sure?', 'Think again 😉', 'Nice try!', 'Just tap Yes 💜'];
+    let noCount = 0;
+
+    function dodgeButton() {
+      const x = (Math.random() - 0.5) * 140;
+      const y = (Math.random() - 0.5) * 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      if (noCount < playfulTexts.length) {
+        noBtn.textContent = playfulTexts[noCount];
+        noCount++;
+      }
+    }
+
+    noBtn.addEventListener('mouseenter', dodgeButton);
+    noBtn.addEventListener('click', dodgeButton);
+
+    yesBtn.addEventListener('click', () => {
+      btnGroup.style.display = 'none';
+      answerBox.classList.add('show');
+      launchConfetti(180);
+      setTimeout(() => launchConfetti(120), 600);
+    });
+
+    // Confetti Engine
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationFrameId = null;
+
+    const colors = ['#a855f7', '#c084fc', '#e9d5ff', '#7e22ce', '#fbbf24', '#f472b6'];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function launchConfetti(count = 120) {
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -10 - Math.random() * canvas.height * 0.3,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: 2.5 + Math.random() * 3.8,
+          speedX: (Math.random() - 0.5) * 3.5,
+          angle: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 8,
+          opacity: 1
+        });
+      }
+      if (!animationFrameId) updateConfetti();
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p) => {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.angle += p.spin;
+        if (p.y > canvas.height * 0.75) p.opacity -= 0.015;
+        ctx.save();
+        ctx.globalAlpha = Math.max(p.opacity, 0);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.angle * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      particles = particles.filter((p) => p.opacity > 0 && p.y < canvas.height + 20);
+      if (particles.length > 0) {
+        animationFrameId = requestAnimationFrame(updateConfetti);
+      } else {
+        animationFrameId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    window.addEventListener('load', () => launchConfetti(100));
+  </script>
+</body>
+</html>
